@@ -1,0 +1,27 @@
+RewriteEngine On
+
+# Deny access to hidden files and sensitive directories
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Deny direct access to .env
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Deny access to config, classes, includes, uploads, docs from web
+RewriteRule ^(config|classes|includes|uploads|docs)/ - [F,L]
+
+# If requested file/directory does not exist, route to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . index.php [L]
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# Disable directory browsing
+Options -Indexes
