@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $book->update($id, $data);
                         Session::setFlash('success', 'Book updated successfully.');
                     }
-                    redirect(baseUrl('librarian/books.php'));
+                    redirect(baseUrl('public/librarian/books.php'));
                 } catch (Exception $e) {
                     $errors[] = $e->getMessage();
                     $editData = $_POST;
@@ -97,7 +97,7 @@ if ($action === 'delete' && isset($_GET['id'])) {
     } else {
         Session::setFlash('error', 'Invalid request.');
     }
-    redirect(baseUrl('librarian/books.php'));
+    redirect(baseUrl('public/librarian/books.php'));
 }
 
 if ($action === 'edit' && isset($_GET['id'])) {
@@ -144,7 +144,7 @@ include __DIR__ . '/../../includes/header.php';
 <div class="section">
     <div class="section-header">
         <h2><?= $action === 'edit' ? 'Edit Book' : 'Add New Book' ?></h2>
-        <a href="<?= baseUrl('librarian/books.php') ?>" class="btn btn-secondary">
+        <a href="<?= baseUrl('public/librarian/books.php') ?>" class="btn btn-secondary">
             <i class="fa-solid fa-arrow-left"></i> Back
         </a>
     </div>
@@ -238,7 +238,7 @@ include __DIR__ . '/../../includes/header.php';
 <div class="section">
     <div class="section-header">
         <h2>Books List</h2>
-        <a href="<?= baseUrl('librarian/books.php?action=add') ?>" class="btn btn-primary">
+        <a href="<?= baseUrl('public/librarian/books.php?action=add') ?>" class="btn btn-primary">
             <i class="fa-solid fa-plus"></i> Add Book
         </a>
     </div>
@@ -268,7 +268,7 @@ include __DIR__ . '/../../includes/header.php';
             <button type="submit" class="btn btn-secondary">
                 <i class="fa-solid fa-magnifying-glass"></i> Search
             </button>
-            <a href="<?= baseUrl('librarian/books.php') ?>" class="btn btn-outline">Clear</a>
+            <a href="<?= baseUrl('public/librarian/books.php') ?>" class="btn btn-outline">Clear</a>
         </div>
     </form>
 
@@ -300,11 +300,11 @@ include __DIR__ . '/../../includes/header.php';
                             <td><?= (int) $b['available_copies'] ?> / <?= (int) $b['total_copies'] ?></td>
                             <td><?= statusBadge($b['status']) ?></td>
                             <td class="actions">
-                                <a href="<?= baseUrl('librarian/books.php?action=edit&id=' . $b['book_id']) ?>"
+                                <a href="<?= baseUrl('public/librarian/books.php?action=edit&id=' . $b['book_id']) ?>"
                                    class="btn btn-icon btn-edit">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </a>
-                                <a href="<?= baseUrl('librarian/books.php?action=delete&id=' . $b['book_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
+                                <a href="<?= baseUrl('public/librarian/books.php?action=delete&id=' . $b['book_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
                                    class="btn btn-icon btn-delete"
                                    onclick="return confirm('Are you sure you want to delete this book?')">
                                     <i class="fa-solid fa-trash"></i>

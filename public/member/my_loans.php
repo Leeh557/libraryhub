@@ -11,7 +11,7 @@ $memberId = $memberModel->getMemberIdByUserId(Session::getUserId());
 
 if (!$memberId) {
     Session::setFlash('error', 'Member profile not found.');
-    redirect(baseUrl('dashboard.php'));
+    redirect(baseUrl('public/dashboard.php'));
 }
 
 $loans = Loan::getByMember($memberId);

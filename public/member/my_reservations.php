@@ -11,7 +11,7 @@ $memberId = $memberModel->getMemberIdByUserId(Session::getUserId());
 
 if (!$memberId) {
     Session::setFlash('error', 'Member profile not found.');
-    redirect(baseUrl('dashboard.php'));
+    redirect(baseUrl('public/dashboard.php'));
 }
 
 $errors = [];
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $reservation = new Reservation(0, 0, '');
             $reservation->cancel($reservationId);
             Session::setFlash('success', 'Reservation cancelled successfully.');
-            redirect(baseUrl('member/my_reservations.php'));
+            redirect(baseUrl('public/member/my_reservations.php'));
         } catch (Exception $e) {
             $errors[] = $e->getMessage();
         }

@@ -6,7 +6,7 @@ require_once __DIR__ . '/../includes/init.php';
 
 // Redirect logged-in users to dashboard
 if (Session::isLoggedIn()) {
-    redirect(baseUrl('dashboard.php'));
+    redirect(baseUrl('public/dashboard.php'));
 }
 
 $pageTitle = 'Welcome to LibraryHub';
@@ -26,7 +26,7 @@ include __DIR__ . '/../includes/header.php';
                 <i class="fa-solid fa-book-open"></i>
                 <span>LibraryHub</span>
             </a>
-            <a href="<?= baseUrl('login.php') ?>" class="btn btn-secondary">
+            <a href="<?= baseUrl('public/login.php') ?>" class="btn btn-secondary">
                 <i class="fa-solid fa-right-to-bracket"></i> Sign In
             </a>
         </nav>
@@ -43,7 +43,7 @@ include __DIR__ . '/../includes/header.php';
                     reservations, fines, and insightful reports — all in one secure place.
                 </p>
                 <div class="landing-hero-actions">
-                    <a href="<?= baseUrl('login.php') ?>" class="btn btn-primary btn-lg">
+                    <a href="<?= baseUrl('public/login.php') ?>" class="btn btn-primary btn-lg">
                         <i class="fa-solid fa-right-to-bracket"></i> Get Started
                     </a>
                     <a href="#features" class="btn btn-outline btn-lg">
@@ -181,7 +181,7 @@ include __DIR__ . '/../includes/header.php';
         <div class="landing-cta-card">
             <h2>Ready to Transform Your Library?</h2>
             <p>Login now and experience a smarter way to manage books, members, and operations.</p>
-            <a href="<?= baseUrl('login.php') ?>" class="btn btn-primary btn-lg">
+            <a href="<?= baseUrl('public/login.php') ?>" class="btn btn-primary btn-lg">
                 <i class="fa-solid fa-right-to-bracket"></i> Sign In Now
             </a>
         </div>

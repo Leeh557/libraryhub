@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 try {
                     Fine::recordPayment($fineId, $amount);
                     Session::setFlash('success', 'Payment recorded successfully.');
-                    redirect(baseUrl('librarian/fines.php'));
+                    redirect(baseUrl('public/librarian/fines.php'));
                 } catch (Exception $e) {
                     $errors[] = $e->getMessage();
                 }

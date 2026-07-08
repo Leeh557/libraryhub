@@ -5,7 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/init.php';
 
 if (Session::isLoggedIn()) {
-    redirect(baseUrl('dashboard.php'));
+    redirect(baseUrl('public/dashboard.php'));
 }
 
 $error = '';
@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($user) {
                 Session::setFlash('success', 'Welcome back, ' . e($user['email']) . '!');
-                redirect(baseUrl('dashboard.php'));
+                redirect(baseUrl('public/dashboard.php'));
             } else {
                 $error = 'Invalid email or password.';
             }

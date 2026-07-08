@@ -87,19 +87,19 @@ include __DIR__ . '/../includes/header.php';
         <h2><i class="fa-solid fa-bolt"></i> Quick Actions</h2>
     </div>
     <div class="quick-actions">
-        <a href="<?= baseUrl('librarian/books.php?action=add') ?>" class="quick-action-card">
+        <a href="<?= baseUrl('public/librarian/books.php?action=add') ?>" class="quick-action-card">
             <i class="fa-solid fa-plus"></i>
             <span>Add Book</span>
         </a>
-        <a href="<?= baseUrl('librarian/loans.php?action=add') ?>" class="quick-action-card">
+        <a href="<?= baseUrl('public/librarian/loans.php?action=add') ?>" class="quick-action-card">
             <i class="fa-solid fa-hand-holding-book"></i>
             <span>Issue Loan</span>
         </a>
-        <a href="<?= baseUrl('admin/members.php?action=add') ?>" class="quick-action-card">
+        <a href="<?= baseUrl('public/admin/members.php?action=add') ?>" class="quick-action-card">
             <i class="fa-solid fa-user-plus"></i>
             <span>Add Member</span>
         </a>
-        <a href="<?= baseUrl('librarian/reservations.php') ?>" class="quick-action-card">
+        <a href="<?= baseUrl('public/librarian/reservations.php') ?>" class="quick-action-card">
             <i class="fa-solid fa-bookmark"></i>
             <span>View Reservations</span>
         </a>

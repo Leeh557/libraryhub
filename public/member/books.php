@@ -81,7 +81,7 @@ include __DIR__ . '/../../includes/header.php';
             <button type="submit" class="btn btn-secondary">
                 <i class="fa-solid fa-magnifying-glass"></i> Search
             </button>
-            <a href="<?= baseUrl('member/books.php') ?>" class="btn btn-outline">Clear</a>
+            <a href="<?= baseUrl('public/member/books.php') ?>" class="btn btn-outline">Clear</a>
         </div>
     </form>
 

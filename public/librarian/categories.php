@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ]);
                         Session::setFlash('success', 'Category updated successfully.');
                     }
-                    redirect(baseUrl('librarian/categories.php'));
+                    redirect(baseUrl('public/librarian/categories.php'));
                 } catch (Exception $e) {
                     $errors[] = $e->getMessage();
                     $editData = $_POST;
@@ -69,7 +69,7 @@ if ($action === 'delete' && isset($_GET['id'])) {
     } else {
         Session::setFlash('error', 'Invalid request.');
     }
-    redirect(baseUrl('librarian/categories.php'));
+    redirect(baseUrl('public/librarian/categories.php'));
 }
 
 if ($action === 'edit' && isset($_GET['id'])) {
@@ -106,7 +106,7 @@ include __DIR__ . '/../../includes/header.php';
 <div class="section">
     <div class="section-header">
         <h2><?= $action === 'edit' ? 'Edit Category' : 'Add New Category' ?></h2>
-        <a href="<?= baseUrl('librarian/categories.php') ?>" class="btn btn-secondary">
+        <a href="<?= baseUrl('public/librarian/categories.php') ?>" class="btn btn-secondary">
             <i class="fa-solid fa-arrow-left"></i> Back
         </a>
     </div>
@@ -142,7 +142,7 @@ include __DIR__ . '/../../includes/header.php';
 <div class="section">
     <div class="section-header">
         <h2>Categories List</h2>
-        <a href="<?= baseUrl('librarian/categories.php?action=add') ?>" class="btn btn-primary">
+        <a href="<?= baseUrl('public/librarian/categories.php?action=add') ?>" class="btn btn-primary">
             <i class="fa-solid fa-plus"></i> Add Category
         </a>
     </div>
@@ -169,11 +169,11 @@ include __DIR__ . '/../../includes/header.php';
                             <td><?= e($cat['description'] ?? '-') ?></td>
                             <td><?= formatDate($cat['created_at'] ?? null) ?></td>
                             <td class="actions">
-                                <a href="<?= baseUrl('librarian/categories.php?action=edit&id=' . $cat['category_id']) ?>"
+                                <a href="<?= baseUrl('public/librarian/categories.php?action=edit&id=' . $cat['category_id']) ?>"
                                    class="btn btn-icon btn-edit">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </a>
-                                <a href="<?= baseUrl('librarian/categories.php?action=delete&id=' . $cat['category_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
+                                <a href="<?= baseUrl('public/librarian/categories.php?action=delete&id=' . $cat['category_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
                                    class="btn btn-icon btn-delete"
                                    onclick="return confirm('Are you sure you want to delete this category?')">
                                     <i class="fa-solid fa-trash"></i>

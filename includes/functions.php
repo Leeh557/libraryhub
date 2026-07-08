@@ -31,7 +31,7 @@ function formatDate(?string $date): string
 
 function formatMoney(float $amount): string
 {
-    return '$' . number_format($amount, 2);
+    return 'TZS ' . number_format($amount, 2);
 }
 
 function roleName(int $roleId): string
@@ -87,7 +87,7 @@ function requireAuth(): void
 {
     if (!Session::isLoggedIn()) {
         Session::setFlash('error', 'Please log in to continue.');
-        redirect(baseUrl('login.php'));
+        redirect(baseUrl('public/login.php'));
     }
 }
 
@@ -97,7 +97,7 @@ function requireRole(int $roleId): void
 
     if (!Session::hasRole($roleId)) {
         Session::setFlash('error', 'You do not have permission to access that page.');
-        redirect(baseUrl('dashboard.php'));
+        redirect(baseUrl('public/dashboard.php'));
     }
 }
 
@@ -108,7 +108,7 @@ function requireAdminOrLibrarian(): void
     $roleId = Session::getRoleId();
     if ($roleId !== 1 && $roleId !== 2) {
         Session::setFlash('error', 'You do not have permission to access that page.');
-        redirect(baseUrl('dashboard.php'));
+        redirect(baseUrl('public/dashboard.php'));
     }
 }
 

@@ -8,4 +8,4 @@ $auth = new Auth();
 $auth->logout();
 
 Session::setFlash('success', 'You have been logged out successfully.');
-redirect(baseUrl('login.php'));
+redirect(baseUrl('public/login.php'));

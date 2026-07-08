@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $loan = new Loan($bookId, $memberId, $userId, $dueDate);
                     $loan->create();
                     Session::setFlash('success', 'Book loaned successfully.');
-                    redirect(baseUrl('librarian/loans.php'));
+                    redirect(baseUrl('public/librarian/loans.php'));
                 } catch (Exception $e) {
                     $errors[] = $e->getMessage();
                     $editData = $_POST;
@@ -68,7 +68,7 @@ if ($action === 'return' && isset($_GET['id'])) {
     } else {
         Session::setFlash('error', 'Invalid request.');
     }
-    redirect(baseUrl('librarian/loans.php'));
+    redirect(baseUrl('public/librarian/loans.php'));
 }
 
 $members = $memberModel->getAll();
@@ -100,7 +100,7 @@ include __DIR__ . '/../../includes/header.php';
 <div class="section">
     <div class="section-header">
         <h2>Issue New Loan</h2>
-        <a href="<?= baseUrl('librarian/loans.php') ?>" class="btn btn-secondary">
+        <a href="<?= baseUrl('public/librarian/loans.php') ?>" class="btn btn-secondary">
             <i class="fa-solid fa-arrow-left"></i> Back
         </a>
     </div>
@@ -171,7 +171,7 @@ include __DIR__ . '/../../includes/header.php';
                 </select>
             </form>
 
-            <a href="<?= baseUrl('librarian/loans.php?action=add') ?>" class="btn btn-primary">
+            <a href="<?= baseUrl('public/librarian/loans.php?action=add') ?>" class="btn btn-primary">
                 <i class="fa-solid fa-plus"></i> Issue Loan
             </a>
         </div>
@@ -208,7 +208,7 @@ include __DIR__ . '/../../includes/header.php';
                             <td><?= formatMoney((float) ($loan['fine_amount'] ?? 0)) ?></td>
                             <td class="actions">
                                 <?php if ($loan['status'] === 'borrowed'): ?>
-                                    <a href="<?= baseUrl('librarian/loans.php?action=return&id=' . $loan['loan_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
+                                    <a href="<?= baseUrl('public/librarian/loans.php?action=return&id=' . $loan['loan_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
                                        class="btn btn-sm btn-success"
                                        onclick="return confirm('Confirm return of this book?')">
                                         <i class="fa-solid fa-rotate-left"></i> Return

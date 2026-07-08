@@ -24,7 +24,7 @@ if ($action === 'fulfill' && isset($_GET['id'])) {
     } else {
         Session::setFlash('error', 'Invalid request.');
     }
-    redirect(baseUrl('librarian/reservations.php'));
+    redirect(baseUrl('public/librarian/reservations.php'));
 }
 
 if ($action === 'cancel' && isset($_GET['id'])) {
@@ -41,7 +41,7 @@ if ($action === 'cancel' && isset($_GET['id'])) {
     } else {
         Session::setFlash('error', 'Invalid request.');
     }
-    redirect(baseUrl('librarian/reservations.php'));
+    redirect(baseUrl('public/librarian/reservations.php'));
 }
 
 $reservations = Reservation::getAll();
@@ -102,13 +102,13 @@ include __DIR__ . '/../../includes/header.php';
                             <td><?= statusBadge($res['status']) ?></td>
                             <td class="actions">
                                 <?php if ($res['status'] === 'pending'): ?>
-                                    <a href="<?= baseUrl('librarian/reservations.php?action=fulfill&id=' . $res['reservation_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
+                                    <a href="<?= baseUrl('public/librarian/reservations.php?action=fulfill&id=' . $res['reservation_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
                                        class="btn btn-sm btn-success"
                                        onclick="return confirm('Fulfill this reservation?')">
                                         <i class="fa-solid fa-check"></i> Fulfill
                                     </a>
 
-                                    <a href="<?= baseUrl('librarian/reservations.php?action=cancel&id=' . $res['reservation_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
+                                    <a href="<?= baseUrl('public/librarian/reservations.php?action=cancel&id=' . $res['reservation_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
                                        class="btn btn-sm btn-danger"
                                        onclick="return confirm('Cancel this reservation?')">
                                         <i class="fa-solid fa-xmark"></i> Cancel

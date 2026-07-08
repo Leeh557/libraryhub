@@ -58,7 +58,7 @@ include __DIR__ . '/../../includes/header.php';
     <?php if ($totalPages > 1): ?>
         <div class="pagination">
             <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-                <a href="<?= baseUrl("admin/audit_logs.php?page={$i}") ?>"
+                <a href="<?= baseUrl('public/admin/audit_logs.php?page={$i}') ?>"
                    class="<?= $i === $page ? 'active' : '' ?>"><?= $i ?></a>
             <?php endfor; ?>
         </div>

@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $newLibrarian = new Librarian($email, $password);
                         $newLibrarian->create($firstName, $lastName, $phone, $hireDate);
                         Session::setFlash('success', 'Librarian created successfully.');
-                        redirect(baseUrl('admin/librarians.php'));
+                        redirect(baseUrl('public/admin/librarians.php'));
                     } else {
                         $userId = (int) ($_POST['user_id'] ?? 0);
                         $updateData = [
@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         }
                         $librarian->update($userId, $updateData);
                         Session::setFlash('success', 'Librarian updated successfully.');
-                        redirect(baseUrl('admin/librarians.php'));
+                        redirect(baseUrl('public/admin/librarians.php'));
                     }
                 } catch (Exception $e) {
                     $errors[] = $e->getMessage();
@@ -99,7 +99,7 @@ if ($action === 'delete' && isset($_GET['id'])) {
     } else {
         Session::setFlash('error', 'Invalid request.');
     }
-    redirect(baseUrl('admin/librarians.php'));
+    redirect(baseUrl('public/admin/librarians.php'));
 }
 
 // Handle edit
@@ -141,7 +141,7 @@ include __DIR__ . '/../../includes/header.php';
 <div class="section">
     <div class="section-header">
         <h2><?= $action === 'edit' ? 'Edit Librarian' : 'Add New Librarian' ?></h2>
-        <a href="<?= baseUrl('admin/librarians.php') ?>" class="btn btn-secondary">
+        <a href="<?= baseUrl('public/admin/librarians.php') ?>" class="btn btn-secondary">
             <i class="fa-solid fa-arrow-left"></i> Back to List
         </a>
     </div>
@@ -217,7 +217,7 @@ include __DIR__ . '/../../includes/header.php';
 <div class="section">
     <div class="section-header">
         <h2>Librarians List</h2>
-        <a href="<?= baseUrl('admin/librarians.php?action=add') ?>" class="btn btn-primary">
+        <a href="<?= baseUrl('public/admin/librarians.php?action=add') ?>" class="btn btn-primary">
             <i class="fa-solid fa-plus"></i> Add Librarian
         </a>
     </div>
@@ -248,11 +248,11 @@ include __DIR__ . '/../../includes/header.php';
                             <td><?= formatDate($lib['hire_date'] ?? null) ?></td>
                             <td><?= statusBadge($lib['status']) ?></td>
                             <td class="actions">
-                                <a href="<?= baseUrl('admin/librarians.php?action=edit&id=' . $lib['user_id']) ?>"
+                                <a href="<?= baseUrl('public/admin/librarians.php?action=edit&id=' . $lib['user_id']) ?>"
                                    class="btn btn-icon btn-edit">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </a>
-                                <a href="<?= baseUrl('admin/librarians.php?action=delete&id=' . $lib['user_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
+                                <a href="<?= baseUrl('public/admin/librarians.php?action=delete&id=' . $lib['user_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
                                    class="btn btn-icon btn-delete"
                                    onclick="return confirm('Are you sure you want to delete this librarian?')">
                                     <i class="fa-solid fa-trash"></i>

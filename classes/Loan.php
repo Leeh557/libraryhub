@@ -108,7 +108,7 @@ class Loan
             if ($today > $loan['due_date']) {
                 $status = 'overdue';
                 $daysLate = (new DateTime($today))->diff(new DateTime($loan['due_date']))->days;
-                $fineAmount = $daysLate * 1.00; // $1 per day late
+                $fineAmount = $daysLate * 1000.00; // TZS 1,000 per day late
             }
 
             $stmt = $pdo->prepare(

@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         }
 
                         Session::setFlash('success', 'Member created successfully.');
-                        redirect(baseUrl('admin/members.php'));
+                        redirect(baseUrl('public/admin/members.php'));
                     } else {
                         $userId = (int) ($_POST['user_id'] ?? 0);
                         $updateData = [
@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         }
                         $member->update($userId, $updateData);
                         Session::setFlash('success', 'Member updated successfully.');
-                        redirect(baseUrl('admin/members.php'));
+                        redirect(baseUrl('public/admin/members.php'));
                     }
                 } catch (Exception $e) {
                     $errors[] = $e->getMessage();
@@ -107,7 +107,7 @@ if ($action === 'delete' && isset($_GET['id'])) {
     } else {
         Session::setFlash('error', 'Invalid request.');
     }
-    redirect(baseUrl('admin/members.php'));
+    redirect(baseUrl('public/admin/members.php'));
 }
 
 if ($action === 'edit' && isset($_GET['id'])) {
@@ -149,7 +149,7 @@ include __DIR__ . '/../../includes/header.php';
 <div class="section">
     <div class="section-header">
         <h2><?= $action === 'edit' ? 'Edit Member' : 'Add New Member' ?></h2>
-        <a href="<?= baseUrl('admin/members.php') ?>" class="btn btn-secondary">
+        <a href="<?= baseUrl('public/admin/members.php') ?>" class="btn btn-secondary">
             <i class="fa-solid fa-arrow-left"></i> Back to List
         </a>
     </div>
@@ -230,7 +230,7 @@ include __DIR__ . '/../../includes/header.php';
 <div class="section">
     <div class="section-header">
         <h2>Members List</h2>
-        <a href="<?= baseUrl('admin/members.php?action=add') ?>" class="btn btn-primary">
+        <a href="<?= baseUrl('public/admin/members.php?action=add') ?>" class="btn btn-primary">
             <i class="fa-solid fa-plus"></i> Add Member
         </a>
     </div>
@@ -261,11 +261,11 @@ include __DIR__ . '/../../includes/header.php';
                             <td><?= formatDate($m['membership_date'] ?? null) ?></td>
                             <td><?= statusBadge($m['status']) ?></td>
                             <td class="actions">
-                                <a href="<?= baseUrl('admin/members.php?action=edit&id=' . $m['user_id']) ?>"
+                                <a href="<?= baseUrl('public/admin/members.php?action=edit&id=' . $m['user_id']) ?>"
                                    class="btn btn-icon btn-edit">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </a>
-                                <a href="<?= baseUrl('admin/members.php?action=delete&id=' . $m['user_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
+                                <a href="<?= baseUrl('public/admin/members.php?action=delete&id=' . $m['user_id'] . '&csrf_token=' . Session::getCsrfToken()) ?>"
                                    class="btn btn-icon btn-delete"
                                    onclick="return confirm('Are you sure you want to delete this member?')">
                                     <i class="fa-solid fa-trash"></i>
