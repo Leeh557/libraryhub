@@ -48,15 +48,14 @@ libraryhub/
 │   ├── login.php
 │   ├── logout.php
 │   ├── dashboard.php
-│   ├── migrate.php           # Visual migration runner
 │   ├── admin/                # Admin-only pages
 │   ├── librarian/            # Admin/Librarian pages
 │   └── member/               # Member-only pages
 ├── classes/                  # Core PHP classes (OOP layer)
 ├── includes/                 # Shared templates and helper functions
 ├── config/                   # Configuration and environment files
-├── migrations/               # Versioned SQL migration files
-├── docs/                     # Documentation and SQL seed files
+├── db.sql                    # Single phpMyAdmin import file
+├── docs/                     # Documentation
 └── uploads/                  # File uploads (if enabled)
 ```
 
@@ -90,7 +89,6 @@ libraryhub/
 | `reservations` | Book reservation records |
 | `fines` | Late return fines |
 | `audit_logs` | Security and action logs |
-| `migrations` | Versioned migration registry |
 
 ### 5.2 3NF Justification
 
@@ -334,32 +332,6 @@ Each model class uses constructors to initialize required properties. Example: `
 - **Key classes/methods:** `Fine::getByMember()`, `formatMoney()`
 - **Writes to DB:** No
 
-### 7.6 Migration Flow
-
-#### 7.6.1 Visual Migration UI
-- **Entry:** `public/migrate.php`
-- **Required role:** None (protected by localhost IP or `MIGRATE_TOKEN` environment variable)
-- **Actions:**
-  1. Check database connection.
-  2. Show all migration files and their applied/pending status.
-  3. Run pending migrations.
-  4. Roll back the latest migration registry entry.
-  5. Re-apply seed data.
-- **Key classes/methods:** `Migrator`
-- **Writes to DB:** Yes
-
-#### 7.6.2 Migration Engine
-- **Entry:** `classes/Migrator.php`
-- **Actions:**
-  1. Discover `.sql` files in `/migrations`.
-  2. Split SQL statements on semicolons while ignoring delimiters inside strings.
-  3. Run each migration in a transaction.
-  4. Track applied versions in the `migrations` table.
-- **Key classes/methods:** `Migrator::getMigrations()`, `Migrator::migrate()`, `Migrator::rollback()`, `Migrator::seed()`
-- **Writes to DB:** Yes
-
----
-
 ## 8. Security Implementation (Step-by-Step)
 
 ### 8.1 Environment Configuration
@@ -521,36 +493,14 @@ Each model class uses constructors to initialize required properties. Example: `
 
 ---
 
-## 12. Migration System
+## 12. Database Import
 
-### 12.1 Migration Files
+The database is created from one file: `db.sql` in the project root. Import it with phpMyAdmin to create all required tables and starter data in one step.
 
-Migration files are stored in `/migrations/` and named with a timestamp prefix:
-
-```
-2026_07_08_000001_create_roles_table.sql
-2026_07_08_000002_create_users_table.sql
-...
-2026_07_08_000011_seed_data.sql
-```
-
-### 12.2 Applying Migrations
-
-1. Open `public/migrate.php` from `localhost` or with a `MIGRATE_TOKEN`.
-2. The page lists pending and applied migrations.
-3. Click **Run Pending Migrations**.
-4. `Migrator::migrate()` runs each pending file inside a transaction and records the version in the `migrations` table.
-
-### 12.3 Rolling Back
-
-1. Click **Roll Back Latest Migration**.
-2. The latest row is removed from the `migrations` table.
-3. Note: this is a registry rollback; in a production system each migration should also have an explicit `down` SQL file.
-
-### 12.4 Seeding
-
-1. Click **Seed Sample Data**.
-2. `Migrator::seed()` re-runs the seed migration file without duplicate-key errors (`ON DUPLICATE KEY UPDATE`).
+1. Open phpMyAdmin.
+2. Create or select the `libraryhub` database.
+3. Choose **Import** and upload `db.sql`.
+4. Confirm the import. The file drops old LibraryHub tables, recreates them, and inserts the default roles, users, profiles, categories, books, loans, fines, reservations, and one audit log.
 
 ---
 
@@ -560,11 +510,10 @@ Migration files are stored in `/migrations/` and named with a timestamp prefix:
 2. Configure the security group for HTTP (80), HTTPS (443), and SSH (22).
 3. Upload project files to the server.
 4. Point Apache document root to `/libraryhub` (the root `index.php` is now the landing page).
-5. Import `docs/libraryhub_schema.sql` or apply migrations via `public/migrate.php`.
+5. Import `db.sql` in phpMyAdmin.
 6. Create `/libraryhub/config/.env` with a secure encryption key.
 7. Enable HTTPS with Let's Encrypt.
-8. Remove or protect `public/migrate.php` in production.
-9. Test the live URL.
+8. Test the live URL.
 
 ---
 
@@ -621,7 +570,6 @@ Migration files are stored in `/migrations/` and named with a timestamp prefix:
 - Change the encryption key and all default passwords before deployment.
 - Move `.env` outside the web root on production.
 - Enable HTTPS and configure secure cookie flags.
-- Remove or password-protect `public/migrate.php` in production.
 - Schedule regular database backups.
 - Add email notifications for overdue books.
 - Extend reports with charts using a lightweight library.
