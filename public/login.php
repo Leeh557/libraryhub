@@ -79,14 +79,6 @@ include __DIR__ . '/../includes/header.php';
             </button>
         </form>
 
-        <div class="auth-footer">
-            <p><strong>Demo Accounts:</strong></p>
-            <ul class="demo-list">
-                <li>Admin: <code>admin@libraryhub.com / admin123</code></li>
-                <li>Librarian: <code>librarian@libraryhub.com / librarian123</code></li>
-                <li>Member: <code>member@libraryhub.com / member123</code></li>
-            </ul>
-        </div>
     </div>
 </section>
 
